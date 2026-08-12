@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 from importlib import resources
-from importlib.resources.abc import Traversable
+try:
+    from importlib.resources.abc import Traversable
+except ImportError:  # Python 3.10 compatibility location.
+    from importlib.abc import Traversable
 from pathlib import PurePosixPath
 
 

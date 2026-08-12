@@ -17,6 +17,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install --upgrade pip
       - run: python -m pip install ".[test]" build
+      - name: Python compatibility import gate
+        run: >-
+          python -c "from rig_telemetry_sim.resources import bundled_data_path;
+          import runpy;
+          runpy.run_path('tools/validate_distribution_artifacts.py')"
       - name: Fast/default correctness tier
         run: python -m pytest -q -m "not release"
       - name: Release/reference correctness tier

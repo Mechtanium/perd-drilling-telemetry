@@ -13,7 +13,10 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import tarfile
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10
+    import tomli as tomllib
 import zipfile
 
 
@@ -213,6 +216,7 @@ EXPECTED_METADATA_REQUIRES_DIST = (
     "pandas<2.3,>=2.2",
     "pyarrow<20,>=17",
     'pytest<10,>=8; extra == "test"',
+    'tomli<3,>=2; python_version < "3.11" and extra == "test"',
 )
 EXPECTED_ENTRY_POINTS = b"[console_scripts]\nrig-telemetry-sim = rig_telemetry_sim.cli:main\n"
 EXPECTED_TOP_LEVEL = b"rig_telemetry_sim\n"
@@ -363,7 +367,12 @@ def _validate_pyproject_contract(data: bytes) -> None:
         raise AssertionError("unexpected project license-files")
     if tuple(project.get("dependencies", ())) != EXPECTED_DEPENDENCIES:
         raise AssertionError("unexpected project dependencies")
-    if project.get("optional-dependencies") != {"test": ["pytest>=8,<10"]}:
+    if project.get("optional-dependencies") != {
+        "test": [
+            "pytest>=8,<10",
+            "tomli>=2,<3; python_version < '3.11'",
+        ]
+    }:
         raise AssertionError("unexpected project optional dependencies")
     if project.get("scripts") != {
         "rig-telemetry-sim": "rig_telemetry_sim.cli:main"

@@ -6,9 +6,12 @@ import csv
 import hashlib
 import io
 from pathlib import Path
+import sys
 import tarfile
 import tempfile
+import types
 import unittest
+from unittest import mock
 import zipfile
 
 
@@ -38,7 +41,8 @@ class DistributionArtifactContractTests(unittest.TestCase):
             "Requires-Dist: pandas<2.3,>=2.2\n"
             "Requires-Dist: pyarrow<20,>=17\n"
             "Provides-Extra: test\n"
-            'Requires-Dist: pytest<10,>=8; extra == "test"\n\n'
+            'Requires-Dist: pytest<10,>=8; extra == "test"\n'
+            'Requires-Dist: tomli<3,>=2; python_version < "3.11" and extra == "test"\n\n'
         ).encode()
 
     def _wheel(
@@ -115,7 +119,8 @@ class DistributionArtifactContractTests(unittest.TestCase):
                         'requires-python = ">=3.10"\n'
                         'dependencies = ["numpy>=2.1,<2.2", "pandas>=2.2,<2.3", "pyarrow>=17,<20"]\n\n'
                         "[project.optional-dependencies]\n"
-                        'test = ["pytest>=8,<10"]\n\n'
+                        'test = ["pytest>=8,<10", '
+                        '"tomli>=2,<3; python_version < \'3.11\'"]\n\n'
                         "[project.scripts]\n"
                         'rig-telemetry-sim = "rig_telemetry_sim.cli:main"\n\n'
                         "[tool.setuptools.packages.find]\n"
@@ -153,6 +158,26 @@ class DistributionArtifactContractTests(unittest.TestCase):
             self._wheel(wheel)
             self._sdist(sdist)
             VALIDATOR.validate(wheel, sdist)
+
+    def test_validator_supports_python_310_tomli_fallback(self) -> None:
+        """Import and execute the validator with the Python 3.10 TOML layout."""
+
+        fallback = types.ModuleType("tomli")
+        fallback.loads = VALIDATOR.tomllib.loads
+        spec = importlib.util.spec_from_file_location(
+            "python310_distribution_validator_probe",
+            ROOT / "tools" / "validate_distribution_artifacts.py",
+        )
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(
+            sys.modules,
+            {"tomllib": None, "tomli": fallback},
+        ):
+            spec.loader.exec_module(module)
+
+        self.assertIs(module.tomllib, fallback)
+        module._validate_pyproject_contract((ROOT / "pyproject.toml").read_bytes())
 
     def test_unreviewed_wheel_payload_rejects(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
