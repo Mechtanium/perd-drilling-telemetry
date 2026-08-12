@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "name": "forge-16a-focused-prepositioned-build-hold-fixture-v1",
+  "seed": 16,
+  "equipment_profile": "forge_16a_effective_axial_v1",
+  "trajectory_record_interval_m": 30.0,
+  "simulation": {
+    "physics_dt_ms": 1000,
+    "telemetry_dt_ms": 10000,
+    "max_physics_steps": 1500000,
+    "model_version": "forge-multiwell-active-v2"
+  },
+  "well_plan": {
+    "source": "imported",
+    "angle_unit": "deg",
+    "stations": [
+      {"md_m": 0.0, "inclination": 1.99, "azimuth": 113.39, "tvd_m": 0.7255086496058993, "northing_m": 22.28256551259848, "easting_m": -51.356954088030875},
+      {"md_m": 1779.1176, "inclination": 1.99, "azimuth": 113.39},
+      {"md_m": 1800.0, "inclination": 1.99, "azimuth": 105.0},
+      {"md_m": 2200.0, "inclination": 65.0, "azimuth": 105.0},
+      {"md_m": 3339.084, "inclination": 65.0, "azimuth": 105.0}
+    ]
+  },
+  "run": {
+    "well_id": "FORGE-16A78-32",
+    "run_id": "FORGE-16A-BUILD-HOLD-V1",
+    "job_number": "FORGE-REFERENCE",
+    "section": "build",
+    "start_time": "2020-01-01T00:00:00",
+    "start_md_m": 1779.1176,
+    "end_md_m": 3339.084,
+    "rop_m_hr": 30.0,
+    "pipe_length_m": 10.0
+  },
+  "rig": {"profile": "forge_16a_synthetic_conditioned_rig_v1", "procedure": "forge_16a_synthetic_conditioned_procedure_v1", "initialization": {"mode": "prepositioned_interval", "prehistory_omitted": true, "initial_bit_depth_m": 1778.1176, "initial_connected_length_m": 1790.0, "initial_deployed_length_m": 1778.1176, "initial_support_mode": "hook", "initial_top_drive_connected": true, "initial_block_position_m": 14.0}},
+  "schedule": {
+    "pickup_bha_duration_s": 0,
+    "laydown_bha_duration_s": 0,
+    "settle_duration_s": 30,
+    "tool_window_duration_s": 60,
+    "default_survey_procedure_duration_s": 120,
+    "survey_off_bottom_m": 1.0,
+    "pump_speed_command_spm": 155.0,
+    "rotary_speed_command_rpm": 56.0,
+    "drilling_set_down_distance_command_m": 0.75,
+    "drilling_mode": "MOTOR_ROTATE",
+    "movement_timeout_s": 20000,
+    "drilling_timeout_s": 20000
+  },
+  "hydraulics": {
+    "pump_displacement_m3_per_stroke": 0.01665,
+    "volumetric_efficiency": 0.95,
+    "max_pump_spm": 220.0,
+    "lumped_resistance_kpa_per_m3_min_squared": 4120.0
+  },
+  "fluid": {"density_kg_per_m3": 1200.0},
+  "axial": {"max_surface_string_position_m": 5000.0, "surface_suspended_assembly_mass_kg": 30500.0},
+  "torque_drag": {"axial_friction_factor": 0.25, "rotational_friction_factor": 0.35, "maximum_segment_length_m": 30.0},
+  "bit": {
+    "name": "forge-16a-effective-8p75in-bit-rock-v1",
+    "bit_type": "PDC-effective-calibrated",
+    "diameter_m": 0.22225,
+    "minimum_calibrated_wob_n": 10000.0,
+    "maximum_calibrated_wob_n": 500000.0,
+    "minimum_calibrated_bit_rpm": 30.0,
+    "maximum_calibrated_bit_rpm": 300.0,
+    "minimum_modeled_hydraulic_flow_m3_per_min": 0.5,
+    "reference_hydraulic_flow_m3_per_min": 2.45,
+    "minimum_valid_formation_ucs_pa": 1000000.0,
+    "cutting_efficiency": 0.85,
+    "torque_wob_radius_factor": 0.12
+  },
+  "formation": {
+    "name": "forge-16a-effective-crystalline-build-hold-v1",
+    "intervals": [
+      {"name": "crystalline-build-effective", "top_md_m": 1779.1176, "bottom_md_m": 2486.2536, "ucs_pa": 100000000.0, "specific_energy_multiplier": 5.4, "torque_multiplier": 1.0, "source_id": "CALIBRATED-FORGE-16A-CRYSTALLINE-v1"},
+      {"name": "crystalline-hold-effective", "top_md_m": 2486.2536, "bottom_md_m": 3339.084, "ucs_pa": 100000000.0, "specific_energy_multiplier": 2.55, "torque_multiplier": 1.0, "source_id": "CALIBRATED-FORGE-16A-CRYSTALLINE-v1"}
+    ]
+  },
+  "directional": {
+    "enabled": true,
+    "drive": "pdm",
+    "assume_existing_hole_follows_plan": true,
+    "steering": {
+      "slide_dogleg_deg_per_30m": 6.0,
+      "rotary_dogleg_fraction": 0.0,
+      "steering_efficiency": 0.85,
+      "gravity_toolface_min_inclination_deg": 3.0
+    },
+    "controller": {
+      "lookahead_m": 30.0,
+      "slide_threshold_deg": 0.25,
+      "rotary_mode": "MOTOR_ROTATE"
+    }
+  },
+  "telemetry": {"method": "none"}
+}

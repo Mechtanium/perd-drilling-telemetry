@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Private local research inputs; public citations belong in REFERENCES.md.
+/references/*.pdf
+/references/*.ipynb
+/references/*.zip
+/references/*.epub
+/references/*:Zone.Identifier
+/human_review/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated simulator output
+output/
+outputs/
+generated/
+data/generated/
+rig-telemetry-output/
+
+# Generated only for the final local field-experience review; never package it.
+human_inspection/
+
+# Local configuration may contain credentials and is never simulator input.
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.log

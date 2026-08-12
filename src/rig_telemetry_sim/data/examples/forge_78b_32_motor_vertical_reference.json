@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "name": "forge-78b-32-focused-prepositioned-motor-calibration-fixture-v1",
+  "seed": 7832,
+  "trajectory_record_interval_m": 2.0,
+  "simulation": {"physics_dt_ms": 1000, "telemetry_dt_ms": 10000, "max_physics_steps": 40000, "model_version": "field-hydraulics-decomposition-v1"},
+  "well_plan": {"source": "imported", "angle_unit": "deg", "name": "forge-78b-32-derived-near-vertical-intent-v1", "stations": [
+    {"md_m": 107.32008, "inclination": 0.0, "azimuth": 0.0},
+    {"md_m": 122.62104, "inclination": 0.0, "azimuth": 0.0}
+  ]},
+  "run": {"well_id": "FORGE-78B-32", "run_id": "FORGE-78B-SHALLOW-MOTOR-V1", "job_number": "FORGE-REFERENCE", "section": "vertical", "start_time": "2021-06-28T03:45:40", "start_md_m": 107.32008, "end_md_m": 122.62104, "rop_m_hr": 30.0, "pipe_length_m": 9.14},
+  "rig": {"profile": "forge_78b_synthetic_conditioned_rig_v1", "procedure": "forge_78b_synthetic_conditioned_procedure_v1", "initialization": {"mode": "prepositioned_interval", "prehistory_omitted": true, "initial_bit_depth_m": 106.32008, "initial_connected_length_m": 121.4, "initial_deployed_length_m": 106.32008, "initial_support_mode": "hook", "initial_top_drive_connected": true, "initial_block_position_m": 14.0}},
+  "schedule": {"pickup_bha_duration_s": 0, "laydown_bha_duration_s": 0, "settle_duration_s": 20, "tool_window_duration_s": 30, "default_survey_procedure_duration_s": 60, "survey_off_bottom_m": 1.0, "pump_speed_command_spm": 100.0, "rotary_speed_command_rpm": 92.0, "drilling_set_down_distance_command_m": 0.475, "drilling_mode": "MOTOR_ROTATE", "movement_timeout_s": 20000, "drilling_timeout_s": 20000},
+  "hydraulics": {"pressure_model": "decomposed", "pump_displacement_m3_per_stroke": 0.030056358835549205, "volumetric_efficiency": 1.0, "max_pump_spm": 180.0, "string_inner_diameter_m": 0.1086104, "string_friction_factor": 0.02, "annulus_hole_diameter_m": 0.22225, "annulus_pipe_outer_diameter_m": 0.127, "annulus_friction_factor": 0.03},
+  "fluid": {"density_kg_per_m3": 1200.0, "apparent_viscosity_pa_s": 0.001},
+  "axial": {"max_surface_string_position_m": 1000.0, "surface_suspended_assembly_mass_kg": 38000.0},
+  "bit": {"name": "forge-78b-8p75in-motor-interval-proxy-v1", "bit_type": "source-8.75in-type-unknown", "diameter_m": 0.22225, "minimum_calibrated_wob_n": 40000.0, "maximum_calibrated_wob_n": 80000.0, "minimum_calibrated_bit_rpm": 800.0, "maximum_calibrated_bit_rpm": 1300.0, "minimum_modeled_hydraulic_flow_m3_per_min": 0.5, "reference_hydraulic_flow_m3_per_min": 3.0020965235368804, "minimum_valid_formation_ucs_pa": 1000000.0, "cutting_efficiency": 0.85, "torque_wob_radius_factor": 0.0664},
+  "formation": {"name": "forge-78b-shallow-formation-context-v1", "intervals": [{"name": "shallow formation effective energy context", "top_md_m": 107.32008, "bottom_md_m": 122.62104, "ucs_pa": 228400000.0, "specific_energy_multiplier": 1.0, "torque_multiplier": 1.0, "source_id": "CALIBRATED-FORGE-78B-EFFECTIVE-ROTARY-ENERGY-v1"}]},
+  "equipment_profile": "forge_78b_effective_motor_v1",
+  "directional": {"enabled": false, "drive": "surface_rotary"},
+  "drivetrain": {"pdm_enabled": true},
+  "telemetry": {"method": "none"}
+}

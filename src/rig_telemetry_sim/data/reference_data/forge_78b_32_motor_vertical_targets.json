@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "reference_id": "forge_78b_32_motor_vertical",
+  "name": "FORGE 78B-32 shallow motor-assisted vertical field targets v1",
+  "source_attribution": "Adapted from McLennan, J. (2021). Utah FORGE: Well 78B-32 Daily Drilling Reports and Logs. Energy and Geoscience Institute at the University of Utah, Geothermal Data Repository, DOI 10.15121/1814488. Licensed CC BY 4.0.",
+  "source_license": "CC-BY-4.0",
+  "source_url": "https://gdr.openei.org/submissions/1330",
+  "derived_artifact_notice": "This compact target is adapted data. It is not endorsed by DOE, Utah FORGE, or the University of Utah.",
+  "source_files": [
+    {"name": "Standard FORGE Well 78B-32 Pason Data at 10 sec Intervals.csv", "sha256": "2c886f2f5d8e9fe6ae67cec11fd5265256d67f2809d6023696cda277fd097481", "use": "official standardized 10-second Pason surface and motor channels"},
+    {"name": "FORGE Well 78B-32 Directional Survey.zip", "sha256": "8a94ad6ad8124d281bfd033119765a024c9b66e06c8b39c9f999436b2a7dd854", "use": "near-vertical survey context; no survey station lies within the selected telemetry interval"},
+    {"name": "FORGE Well 78B-32 Daily Drilling Reports 6-27-21 thru 7-31-21.pdf", "sha256": "e1424b3a73dc878a09e23698a03f3f40bf59e5817bc7847af0c58d1cf384964f", "use": "operational and lithology context; not parsed into runtime controls"}
+  ],
+  "selected_interval": {"start_md_m": 107.32008, "end_md_m": 122.62104, "source_depth_ft": [352.1, 402.3], "selection_basis": "84 explicit On Bottom records with >=10 klbf WOB, >=80 surface RPM, >=700 gpm Flow In, >=1,000 motor RPM, and >=80 klbf Hookload. ROP is not used as a selector, so low and high source observations are retained. These are explicit state/quality semantics, not percentile clipping or output limits."},
+  "timing": {"timestamp_source": "Date", "cadence": "10 seconds", "timestamp_status": "CONFIRMED in selected records"},
+  "channel_inventory": {
+    "hole_depth_m": {"source_mnemonic": "Depth Hole Total Vertical Depth", "source_unit": "ft", "status": "CONFIRMED converted"},
+    "bit_depth_m": {"source_mnemonic": "Bit Depth", "source_unit": "ft", "status": "CONFIRMED converted"},
+    "rop_m_per_hr": {"source_mnemonic": "Rate of Penetration (Depth/Hour)", "source_unit": "ft/hr", "status": "CONFIRMED converted"},
+    "hookload_n": {"source_mnemonic": "Hookload", "source_unit": "klbf", "status": "CONFIRMED converted"},
+    "wob_n": {"source_mnemonic": "Weight on Bit", "source_unit": "klbf", "status": "CONFIRMED converted"},
+    "surface_rpm": {"source_mnemonic": "Top Drive Revolutions per Minute", "source_unit": "rpm", "status": "CONFIRMED"},
+    "surface_torque_nm": {"source_mnemonic": "Top Drive Torque", "source_unit": "kft-lbs", "status": "CONFIRMED converted but NOT currently comparable to generated bit/motor torque: at the selected median it would imply bit mechanical power greater than the hydraulically available PDM power if treated as transmitted common torque. It remains a source observation pending top-drive/rig torsional-loss semantics."},
+    "flow_m3_per_min": {"source_mnemonic": "Flow In", "source_unit": "gpm", "status": "CONFIRMED converted"},
+    "bit_rpm": {"source_mnemonic": "Bit Revolutions per Minute", "source_unit": "rpm", "status": "CONFIRMED"},
+    "motor_rpm": {"source_mnemonic": "Mud Motor Revolutions per Minute", "source_unit": "rpm", "status": "SOURCE-CONTEXT; used only to derive the named PDM speed proxy"},
+    "differential_pressure_kpa": {"source_mnemonic": "Differential Pressure", "source_unit": "psi", "status": "CALCULATED Pason zero-sensitive operator-zeroed surface differential-pressure diagnostic. It is compared only to the simulator's captured-off-bottom-zero EDR DIFP under this source-conditioned motor-assisted state; it is not claimed to be a direct PDM pressure transducer or runtime trace."},
+    "motor_differential_pressure_kpa": {"source_mnemonic": null, "source_unit": "kPa", "status": "NO DIRECT SOURCE CHANNEL. The simulator's PDM differential is inspected as a causal internal component; selected Pason DIFP can act only as a CALIBRATED_PROXY motor-load anchor in this constrained reference."},
+    "motor_torque_nm": {"source_mnemonic": "DERIVED from Differential Pressure plus exported Mud Motor Maximum Differential Pressure and Maximum Torque", "source_unit": "N m", "status": "DERIVED DIAGNOSTIC, not an independent downhole torque measurement. The maximum-torque field's displayed ft-lbs unit is physically inconsistent with the 1.9 value and is interpreted as kft-lbf only for this transparent calculation."}
+  },
+  "data_quality": [
+    "The downloaded standardized CSV contains 322,559 physical rows but only 10,000 populated records (2021-06-28 00:00:00--2021-06-29 03:46:50); the remaining blank rows are unavailable rather than zero-valued telemetry.",
+    "The selected state has Mud Motor Used=1. Raw Downhole Torque is zero/blank and is not treated as physical downhole torque truth.",
+    "The selected Differential Pressure has a stable 154.78--183.60 psi regime. Pason describes DIFP as a derived, zero-sensitive quantity, so it is retained as a CALCULATED motor-load diagnostic rather than claimed as a direct pressure transducer or OEM motor curve.",
+    "The raw Top Drive Torque is retained in channel inventory but excluded from summary comparison. Its median is 7.267 kft-lbf (9,852.73 N m); treating that as the common bit torque at 1,154 rpm would violate the available pressure-derived PDM energy budget. No output correction is applied.",
+    "No raw rows are bundled. Quantiles retain genuine selected observations and are comparison evidence, never simulator limits."
+  ],
+  "telemetry_summary": {
+    "hole_depth_m": {"unit": "m", "count": 84, "minimum": 107.32008000000002, "p05": 108.11256, "median": 111.87684000000002, "p95": 122.01144000000001, "maximum": 122.62104000000001},
+    "bit_depth_m": {"unit": "m", "count": 84, "minimum": 107.32008000000002, "p05": 108.11256, "median": 111.87684000000002, "p95": 122.01144000000001, "maximum": 122.62104000000001},
+    "rop_m_per_hr": {"unit": "m/h", "count": 84, "minimum": 0.04267200000000001, "p05": 2.3835360000000003, "median": 18.406872, "p95": 26.727912, "maximum": 84.18271200000001},
+    "hookload_n": {"unit": "N", "count": 84, "minimum": 361195.5951591526, "p05": 366978.2832589912, "median": 417465.5985921979, "p95": 476404.53499439947, "maximum": 510655.84143190534},
+    "wob_n": {"unit": "N", "count": 84, "minimum": 44482.216152605, "p05": 46706.326960235245, "median": 60495.813967542796, "p95": 66278.50206738144, "maximum": 67168.14639043354},
+    "surface_rpm": {"unit": "rpm", "count": 84, "minimum": 91.0, "p05": 91.0, "median": 92.0, "p95": 94.0, "maximum": 95.0},
+    "flow_m3_per_min": {"unit": "m3/min", "count": 84, "minimum": 2.8725975864062403, "p05": 2.88009270173856, "median": 3.0056358835549206, "p95": 3.04672652847024, "maximum": 3.0616410508992},
+    "bit_rpm": {"unit": "rpm", "count": 84, "minimum": 1107.0, "p05": 1111.0, "median": 1154.0, "p95": 1170.0, "maximum": 1174.0},
+    "differential_pressure_kpa": {"unit": "kPa", "count": 84, "minimum": 1067.170533836599, "p05": 1096.5628841773757, "median": 1184.588250539256, "p95": 1247.7097535582122, "maximum": 1265.877439025711},
+    "motor_torque_nm": {"unit": "N m", "count": 84, "minimum": 398.720856439482, "p05": 409.7025531121886, "median": 442.5909700534139, "p95": 466.17469818820814, "maximum": 472.96258717075136}
+  },
+  "derived_relationships": {
+    "motor_speed_per_litre_rpm_per_litre": {"median": 0.354036877662126, "provenance": "DERIVED from concurrent Mud Motor RPM and Flow In in selected source rows; represented as a named CALIBRATED_PROXY rather than an OEM motor curve"},
+    "bit_rpm_closure": {"field_median_bit_rpm": 1154.0, "field_median_surface_rpm": 92.0, "field_median_motor_rpm": 1063.0, "provenance": "SOURCE CHANNEL RELATIONSHIP; used for post-run comparison, not a telemetry playback path"}
+  }
+}

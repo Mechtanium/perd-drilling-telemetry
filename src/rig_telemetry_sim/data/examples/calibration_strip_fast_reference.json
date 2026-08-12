@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "name": "focused-prepositioned-calibration-strip-fixture",
+  "seed": 912,
+  "simulation": {"physics_dt_ms": 1000, "telemetry_dt_ms": 5000, "max_physics_steps": 20000, "model_version": "rig-unified-v1"},
+  "well_plan": {"source": "imported", "angle_unit": "deg", "stations": [{"md_m": 0.0, "inclination": 0.0, "azimuth": 0.0}, {"md_m": 90.0, "inclination": 0.0, "azimuth": 0.0}]},
+  "run": {"well_id": "CALIBRATION-DEMO", "run_id": "CALIBRATION-FAST-001", "job_number": "EXAMPLE", "section": "vertical", "start_time": "2026-01-01T00:00:00", "start_md_m": 60.0, "end_md_m": 70.0, "rop_m_hr": 30.0, "pipe_length_m": 10.0},
+  "rig": {"profile": "generic_conventional_v1", "procedure": "generic_top_drive_v1", "initialization": {"mode": "prepositioned_interval", "prehistory_omitted": true, "initial_bit_depth_m": 59.0, "initial_connected_length_m": 90.0, "initial_deployed_length_m": 59.0, "initial_support_mode": "hook", "initial_top_drive_connected": true, "initial_block_position_m": 14.0}},
+  "schedule": {"pickup_bha_duration_s": 300, "laydown_bha_duration_s": 300, "survey_off_bottom_m": 1.0, "pump_speed_command_spm": 120.0, "rotary_speed_command_rpm": 70.0, "drilling_set_down_distance_command_m": 0.02, "drilling_mode": "ROTARY", "movement_timeout_s": 2000, "drilling_timeout_s": 4000},
+  "formation": {"name": "calibration-demo-effective-homogeneous", "intervals": [{"top_md_m": 0.0, "bottom_md_m": 120.0, "ucs_pa": 3000000.0, "specific_energy_multiplier": 1.5, "source_id": "SYNTHETIC-CALIBRATION-DEMONSTRATION"}]},
+  "directional": {"enabled": false},
+  "telemetry": {"method": "none"}
+}

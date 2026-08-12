@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "reference_id": "forge_56_32_vertical",
+  "name": "FORGE 56-32 vertical compact field targets v1",
+  "source_attribution": "Adapted from Bristol, J. et al. (2021). Utah FORGE: Well 56-32 Drilling Data and Logs. Energy and Geoscience Institute at the University of Utah, Geothermal Data Repository, DOI 10.15121/1777170. Licensed CC BY 4.0.",
+  "source_license": "CC-BY-4.0",
+  "source_url": "https://gdr.openei.org/submissions/1295",
+  "derived_artifact_notice": "This compact target is adapted data. It is not endorsed by DOE, Utah FORGE, or the University of Utah.",
+  "source_files": [
+    {"name": "56-32 10sec data 27029986_standard.csv", "sha256": "1e5f3d10da9f294dd3ed5c39372c7d311658e15d91e3c99b9438ffcf426b6878", "use": "authoritative units and 10-second surface telemetry"},
+    {"name": "56-32 10sec data 27029986.csv", "sha256": "372fe53491f0a0ad704faeea4ed8bec0bdf8de1c946a70810d4d1140a5060a48", "use": "native reduced Pason export cross-check"},
+    {"name": "Well 56-32 trajectory survey data.zip", "sha256": "c7ec6b7bd091cf898a91cdfaac4824f19fde801f82cc8bc7c879dac19d7060cd", "use": "vertical-context survey"},
+    {"name": "56-32 drill bit BHA data.zip", "sha256": "482bcd3c10ef312ee3269aa87d0b07a1b131dd4f6c4c4960a157d138a6d932b3", "use": "equipment documentation inventory"}
+  ],
+  "selected_interval": {"start_md_m": 2072.64, "end_md_m": 2133.6, "source_depth_ft": [6800.0, 7000.0], "selection_basis": "Stable deep vertical drilling records. Field condition is conservatively inferred as positive WOB and positive on-bottom ROP because this reduced export has no populated On Bottom flag."},
+  "timing": {"timestamp_source": "Date ISO timestamp", "cadence": "10 seconds exact in inspected rows", "timestamp_status": "CONFIRMED"},
+  "channel_inventory": {
+    "bit_depth_m": {"source_mnemonic": "Bit Depth", "source_unit": "feet (ft)", "status": "CONFIRMED converted"},
+    "hookload_n": {"source_mnemonic": "Hookload", "source_unit": "kilopounds (klbs)", "status": "CONFIRMED converted"},
+    "wob_n": {"source_mnemonic": "Weight on Bit", "source_unit": "kilopounds (klbs)", "status": "CONFIRMED converted"},
+    "rop_m_per_hr": {"source_mnemonic": "Rate of Penetration (Depth/Hour)", "source_unit": "feet per hour (ft/hr)", "status": "CONFIRMED converted"},
+    "surface_rpm": {"source_mnemonic": "Rotary RPM / Top Drive Revolutions per Minute", "source_unit": "UNKNOWN for selected native values; standardized column is empty", "status": "UNAVAILABLE_FOR_COMPARISON"},
+    "surface_torque_nm": {"source_mnemonic": "Convertible Torque", "source_unit": "UNKNOWN for selected native values; standardized top-drive column is empty", "status": "UNRESOLVED"},
+    "flow_m3_per_min": {"source_mnemonic": "Flow", "source_unit": "UNKNOWN; native reduced value is not equivalent to populated standardized Flow In", "status": "UNRESOLVED"},
+    "spp_kpa": {"source_mnemonic": "Standpipe pressure", "source_unit": "not present in selected reduced export", "status": "UNAVAILABLE"}
+  },
+  "data_quality": ["No -999.25 sentinel was accepted in summary channels.", "ROP maxima and p95 retain reported calculated spikes; they were not percentile-clipped.", "Hookload/WOB/ROP values are compared only as conditionally selected drilling summaries, not as a raw trace."],
+  "telemetry_summary": {
+    "hookload_n": {"unit": "N", "count": 3199, "minimum": 449270.383, "p05": 460835.759, "median": 744187.476, "p95": 748635.698, "maximum": 1001739.508},
+    "wob_n": {"unit": "N", "count": 3199, "minimum": 2224.111, "p05": 21351.464, "median": 203728.55, "p95": 206842.305, "maximum": 212624.993},
+    "rop_m_per_hr": {"unit": "m/h", "count": 3199, "minimum": 0.192024, "p05": 6.214872, "median": 7.549896, "p95": 93.758328, "maximum": 102.269544}
+  }
+}

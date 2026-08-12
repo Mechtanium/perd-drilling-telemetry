@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rig-telemetry-sim"
+version = "0.1.0a1"
+description = "Deterministic, physics-based drilling telemetry simulator"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_DATA.md"]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=2.1,<2.2",
+  "pandas>=2.2,<2.3",
+  "pyarrow>=17,<20",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+rig-telemetry-sim = "rig_telemetry_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rig_telemetry_sim = [
+  "data/calibration/*.json",
+  "data/examples/*.json",
+  "data/reference_data/reference_manifest.json",
+  "data/reference_data/forge_16a_build_hold_targets.json",
+  "data/reference_data/forge_16b_directional_targets.json",
+  "data/reference_data/forge_56_32_vertical_targets.json",
+  "data/reference_data/forge_58_32_vertical_targets.json",
+  "data/reference_data/forge_78b_32_motor_vertical_targets.json",
+]
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: substantial end-to-end lifecycle and package integration",
+  "release: slow field-reference and clean-artifact release gates",
+]

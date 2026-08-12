@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "name": "focused-prepositioned-build-and-hold-physics-fixture",
+  "seed": 42,
+  "simulation": {"physics_dt_ms": 1000, "telemetry_dt_ms": 5000, "max_physics_steps": 1000000, "model_version": "directional-mwd-v1"},
+  "well_plan": {"source": "generated", "options": {"shape": "build_and_hold", "kickoff_md_m": 100.0, "build_rate_deg_per_30m": 10.0, "target_inclination_deg": 30.0, "azimuth_deg": 90.0, "lateral_length_m": 1000.0}},
+  "run": {"well_id": "REF", "run_id": "BUILD-001", "job_number": "REF", "section": "build", "start_time": "2026-01-01T00:00:00", "start_md_m": 100.0, "end_md_m": 1120.0, "rop_m_hr": 60.0, "pipe_length_m": 12.0},
+  "rig": {"profile": "precision_st1200_v1", "procedure": "generic_top_drive_v1", "initialization": {"mode": "prepositioned_interval", "prehistory_omitted": true, "initial_bit_depth_m": 99.0, "initial_connected_length_m": 138.0, "initial_deployed_length_m": 99.0, "initial_support_mode": "hook", "initial_top_drive_connected": true, "initial_block_position_m": 36.0}},
+  "schedule": {"pickup_bha_duration_s": 0, "laydown_bha_duration_s": 0, "settle_duration_s": 0, "tool_window_duration_s": 0, "default_survey_procedure_duration_s": 0, "survey_off_bottom_m": 1.0, "drilling_set_down_distance_command_m": 0.02, "drilling_mode": "MOTOR_ROTATE", "movement_timeout_s": 100000, "drilling_timeout_s": 300000},
+  "formation": {"name": "TEST-ASSUMED soft", "intervals": [{"top_md_m": 0.0, "bottom_md_m": 2120.0, "ucs_pa": 3000000.0, "source_id": "TEST-ASSUMED"}]},
+  "directional": {"enabled": true, "assume_existing_hole_follows_plan": true},
+  "telemetry": {"method": "none"}
+}

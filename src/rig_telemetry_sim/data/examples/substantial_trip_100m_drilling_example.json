@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "name": "substantial-trip-100m-continuity-example",
+  "seed": 1201,
+  "simulation": {"physics_dt_ms": 1000, "telemetry_dt_ms": 5000, "max_physics_steps": 40000, "model_version": "rig-first-v1"},
+  "well_plan": {"source": "imported", "angle_unit": "deg", "stations": [{"md_m": 0.0, "inclination": 1.0, "azimuth": 0.0}, {"md_m": 700.0, "inclination": 1.0, "azimuth": 0.0}]},
+  "run": {"well_id": "GENERIC-ST1200", "run_id": "SUBSTANTIAL-TRIP-100M-001", "job_number": "EXAMPLE", "section": "vertical", "start_time": "2026-01-01T00:00:00", "start_md_m": 600.0, "end_md_m": 700.0, "rop_m_hr": 900.0, "pipe_length_m": 10.0},
+  "rig": {"profile": "precision_st1200_v1", "procedure": "generic_top_drive_v1", "initialization": {"mode": "full_operation", "prehistory_omitted": false}},
+  "schedule": {"pickup_bha_duration_s": 300, "laydown_bha_duration_s": 300, "survey_off_bottom_m": 1.0, "work_pipe_cycles_before_survey": 1, "maintain_circulation_during_work_pipe": true, "maintain_rotation_during_work_pipe": true, "static_survey_requires_pumps_down": true, "pump_speed_command_spm": 120.0, "rotary_speed_command_rpm": 70.0, "drilling_set_down_distance_command_m": 0.02, "drilling_mode": "ROTARY", "movement_timeout_s": 1000, "drilling_timeout_s": 3000},
+  "formation": {"name": "TEST-ASSUMED homogeneous soft synthetic extension", "intervals": [{"top_md_m": 0.0, "bottom_md_m": 1000.0, "ucs_pa": 3000000.0, "source_id": "TEST-ASSUMED homogeneous synthetic extension"}]},
+  "directional": {"enabled": true, "drive": "surface_rotary", "assume_existing_hole_follows_plan": true},
+  "telemetry": {"method": "none"}
+}

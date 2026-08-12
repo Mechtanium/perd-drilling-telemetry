@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "name": "synthetic-build-and-hold-motor-full-operation",
+  "seed": 2401,
+  "trajectory_record_interval_m": 2.0,
+  "simulation": {
+    "physics_dt_ms": 1000,
+    "telemetry_dt_ms": 5000,
+    "max_physics_steps": 50000,
+    "model_version": "directional-mwd-v1"
+  },
+  "well_plan": {
+    "source": "generated",
+    "options": {
+      "shape": "build_and_hold",
+      "kickoff_md_m": 120.0,
+      "build_rate_deg_per_30m": 6.0,
+      "target_inclination_deg": 20.0,
+      "azimuth_deg": 90.0,
+      "lateral_length_m": 0.0,
+      "hold_length_m": 80.0
+    }
+  },
+  "run": {
+    "well_id": "SYNTH-BUILD-HOLD",
+    "run_id": "BUILD-HOLD-MOTOR-001",
+    "job_number": "EXAMPLE",
+    "section": "build",
+    "start_time": "2026-01-01T00:00:00",
+    "start_md_m": 100.0,
+    "end_md_m": 250.0,
+    "rop_m_hr": 180.0,
+    "pipe_length_m": 10.0
+  },
+  "rig": {
+    "profile": "precision_st1200_v1",
+    "procedure": "generic_top_drive_v1",
+    "initialization": {
+      "mode": "full_operation",
+      "prehistory_omitted": false
+    }
+  },
+  "schedule": {
+    "pickup_bha_duration_s": 30,
+    "laydown_bha_duration_s": 30,
+    "settle_duration_s": 5,
+    "tool_window_duration_s": 5,
+    "default_survey_procedure_duration_s": 10,
+    "survey_off_bottom_m": 1.0,
+    "work_pipe_cycles_before_survey": 1,
+    "maintain_circulation_during_work_pipe": true,
+    "maintain_rotation_during_work_pipe": true,
+    "static_survey_requires_pumps_down": true,
+    "pump_speed_command_spm": 115.0,
+    "rotary_speed_command_rpm": 70.0,
+    "drilling_set_down_distance_command_m": 0.0005,
+    "drilling_mode": "MOTOR_ROTATE",
+    "movement_timeout_s": 3000,
+    "drilling_timeout_s": 8000
+  },
+  "formation": {
+    "name": "synthetic-directional-demonstration-formation",
+    "intervals": [
+      {
+        "name": "synthetic-homogeneous-demo",
+        "top_md_m": 0.0,
+        "bottom_md_m": 300.0,
+        "ucs_pa": 3000000.0,
+        "specific_energy_multiplier": 1.0,
+        "torque_multiplier": 1.0,
+        "source_id": "ASSUMED-SYNTHETIC-DEMONSTRATION"
+      }
+    ]
+  },
+  "directional": {
+    "enabled": true,
+    "drive": "pdm",
+    "assume_existing_hole_follows_plan": true,
+    "steering": {
+      "slide_dogleg_deg_per_30m": 8.0,
+      "rotary_dogleg_fraction": 0.0,
+      "steering_efficiency": 0.9,
+      "gravity_toolface_min_inclination_deg": 3.0
+    },
+    "controller": {
+      "lookahead_m": 5.0,
+      "slide_threshold_deg": 0.35,
+      "slide_exit_threshold_deg": 0.1,
+      "rotary_mode": "MOTOR_ROTATE"
+    }
+  },
+  "drivetrain": {"pdm_enabled": true},
+  "torque_drag": {
+    "axial_friction_factor": 0.01,
+    "rotational_friction_factor": 0.15,
+    "maximum_segment_length_m": 10.0
+  },
+  "telemetry": {"method": "em"}
+}

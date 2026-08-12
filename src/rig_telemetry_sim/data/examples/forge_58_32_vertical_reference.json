@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "name": "forge-58-32-focused-prepositioned-reference-fixture-v3",
+  "seed": 58,
+  "trajectory_record_interval_m": 10.0,
+  "simulation": {"physics_dt_ms": 1000, "telemetry_dt_ms": 10000, "max_physics_steps": 200000, "model_version": "forge-multiwell-active-v2"},
+  "well_plan": {"source": "imported", "angle_unit": "deg", "name": "forge-58-32-derived-vertical-plan-v2", "stations": [
+    {"md_m": 0.0, "inclination": 0.0, "azimuth": 0.0},
+    {"md_m": 1983.6384, "inclination": 0.0, "azimuth": 0.0},
+    {"md_m": 1996.741752, "inclination": 0.0, "azimuth": 0.0}
+  ]},
+  "run": {"well_id": "FORGE-58-32", "run_id": "FORGE-58-VERTICAL-ACTIVE-V3", "job_number": "FORGE-REFERENCE", "section": "vertical", "start_time": "2017-09-01T00:00:00", "start_md_m": 1983.6384, "end_md_m": 1996.741752, "rop_m_hr": 30.0, "pipe_length_m": 9.14},
+  "rig": {"profile": "forge_58_synthetic_conditioned_rig_v1", "procedure": "forge_58_synthetic_conditioned_procedure_v1", "initialization": {"mode": "prepositioned_interval", "prehistory_omitted": true, "initial_bit_depth_m": 1982.6384, "initial_connected_length_m": 1995.1, "initial_deployed_length_m": 1982.6384, "initial_support_mode": "hook", "initial_top_drive_connected": true, "initial_block_position_m": 14.0}},
+  "schedule": {"pickup_bha_duration_s": 0, "laydown_bha_duration_s": 0, "settle_duration_s": 30, "tool_window_duration_s": 60, "default_survey_procedure_duration_s": 120, "survey_off_bottom_m": 1.0, "pump_speed_command_spm": 105.03, "rotary_speed_command_rpm": 40.86, "drilling_set_down_distance_command_m": 0.75, "drilling_mode": "ROTARY", "movement_timeout_s": 20000, "drilling_timeout_s": 20000},
+  "hydraulics": {"pump_displacement_m3_per_stroke": 0.022144640794869358, "volumetric_efficiency": 1.0, "max_pump_spm": 180.0, "pressure_model": "decomposed", "surface_piping_resistance_kpa_per_m3_min_squared": 0.0, "string_inner_diameter_m": 0.1086104, "string_friction_factor": 0.02, "bha_resistance_kpa_per_m3_min_squared": 318.5, "effective_bit_nozzle_area_m2": 0.000480757, "bit_nozzle_discharge_coefficient": 0.95, "annulus_hole_diameter_m": 0.22225, "annulus_pipe_outer_diameter_m": 0.127, "annulus_friction_factor": 0.03},
+  "fluid": {"density_kg_per_m3": 1007.0, "apparent_viscosity_pa_s": 0.008},
+  "axial": {"max_surface_string_position_m": 5000.0},
+  "bit": {"name": "forge-58-smith-f67odr-source-geometry-v1", "bit_type": "IADC-647-effective", "diameter_m": 0.22225, "minimum_calibrated_wob_n": 10000.0, "maximum_calibrated_wob_n": 500000.0, "minimum_calibrated_bit_rpm": 10.0, "maximum_calibrated_bit_rpm": 250.0, "minimum_modeled_hydraulic_flow_m3_per_min": 0.2, "reference_hydraulic_flow_m3_per_min": 2.3259462706788003, "minimum_valid_formation_ucs_pa": 1000000.0, "cutting_efficiency": 0.85, "torque_wob_radius_factor": 0.2},
+  "formation": {"name": "forge-58-source-context-hard-rock-v3", "intervals": [{"name": "hard-rock-source-context", "top_md_m": 1983.6384, "bottom_md_m": 1996.741752, "ucs_pa": 100000000.0, "specific_energy_multiplier": 1.0, "torque_multiplier": 1.0, "source_id": "ASSUMED-FORGE-58-GRANODIORITE-PROXY-ROP-NOT-IDENTIFIABLE-WITHOUT-WOB"}]},
+  "directional": {"enabled": false},
+  "telemetry": {"method": "none"}
+}

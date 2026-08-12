@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "reference_id": "forge_58_32_vertical",
+  "name": "FORGE 58-32 active vertical field targets v3",
+  "source_attribution": "Adapted from Nash, G. and Moore, J. (2018). Utah FORGE: Logs and Data from Deep Well 58-32 (MU-ESW1). Energy and Geoscience Institute at the University of Utah, Geothermal Data Repository, DOI 10.15121/1452735. Licensed CC BY 4.0.",
+  "source_license": "CC-BY-4.0",
+  "source_url": "https://gdr.openei.org/submissions/1006",
+  "derived_artifact_notice": "This compact target is adapted data. It is not endorsed by DOE, Utah FORGE, or the University of Utah.",
+  "source_files": [
+    {"name": "Pason_Logs.zip", "sha256": "1c995f5e8fd11f38e6554fc9fd5030616793a3824000ece0d5c74e0d8bbc6f69", "use": "native approximately one-second Pason time series; Pason_Logs/9-01-17.csv provides the selected overlapping surface channels"},
+    {"name": "MU-ESW1 data to 7536'(TD).csv", "sha256": "f5bad96f3e6547c224415322374c28ff015d2f1a2acf9331d381f6d4db8ee334", "use": "independent one-foot depth-indexed context; not used for this timestamped target"},
+    {"name": "Directional_Survey_well_58_32.zip", "sha256": "b705a123a89ef619c305ee25d42dfbebd34ed2a51f1b39e914acd9f5e14b518d", "use": "PDF directional-survey context"},
+    {"name": "58-32_EOWR.zip", "sha256": "b702fa9e7dba34b8abdd0ed184aeb27d66cd4307027fc953caf1b2c1f2337654", "use": "official end-of-well report: 8-3/4 in hard-rock section and documented bit/BHA operational context"}
+  ],
+  "selected_interval": {"start_md_m": 1983.6384, "end_md_m": 1996.741752, "source_depth_ft": [6508.0, 6551.0], "selection_basis": "Native one-second Pason interval with concurrent Hole Depth, Bit Depth, ROP, Hookload, Pump Pressure, Rotary Speed, both pump SPM channels, and Flow In. The upper bound is deliberately before the 6,552 ft documented bit/BHA change, so this compact reference has a single source-identified bit run."},
+  "timing": {"timestamp_source": "Date + Time in Pason_Logs/9-01-17.csv", "cadence": "nominal one second within the selected daily file", "timestamp_status": "CONFIRMED within file; no cross-file clock reconstruction used"},
+  "channel_inventory": {
+    "hole_depth_m": {"source_mnemonic": "Depth", "source_unit": "ft", "status": "CONFIRMED converted"},
+    "bit_depth_m": {"source_mnemonic": "Bit Depth", "source_unit": "ft", "status": "CONFIRMED converted"},
+    "rop_m_per_hr": {"source_mnemonic": "ROP (1 min)", "source_unit": "ft/hr", "status": "CONFIRMED converted"},
+    "hookload_n": {"source_mnemonic": "Hookload", "source_unit": "klbf", "status": "CONFIRMED converted"},
+    "spp_kpa": {"source_mnemonic": "Pump Pressure", "source_unit": "psi", "status": "CONFIRMED converted"},
+    "surface_rpm": {"source_mnemonic": "Rotary Speed", "source_unit": "rpm", "status": "CONFIRMED"},
+    "pump_spm": {"source_mnemonic": "Pump 1 SPM + Pump 2 SPM", "source_unit": "spm", "status": "CONFIRMED aggregate"},
+    "flow_m3_per_min": {"source_mnemonic": "Flow In", "source_unit": "gpm", "status": "CONFIRMED converted"},
+    "wob_n": {"source_mnemonic": "not present in native Pason export", "source_unit": null, "status": "UNAVAILABLE; not fabricated"},
+    "surface_torque_nm": {"source_mnemonic": "Surface Torque", "source_unit": "psi header conflicts with torque semantics", "status": "UNRESOLVED; excluded"}
+  },
+  "data_quality": [
+    "The inferred rotating-drilling selector requires positive Bit Depth, ROP, RPM, total SPM, Flow In, and Pump Pressure; it is a state selector, not a global percentile filter.",
+    "The official 1 September daily report identifies this interval as 8-3/4 in hard-rock drilling with the Smith F67ODR bit and a mud motor. Its daily flow entry (414 gpm) conflicts with the concurrent Pason Flow In channel (about 614 gpm); the target preserves the Pason channel as its own observed source and records the disagreement as unresolved.",
+    "-999.25 and non-numeric cells are unavailable; no global percentile clipping was applied.",
+    "Very small positive ROP/SPM/pressure values and high operational values remain in the reported distribution because the target records source observations rather than simulator limits.",
+    "No WOB ground truth is fabricated, and Surface Torque remains excluded because its source unit is internally inconsistent."
+  ],
+  "telemetry_summary": {
+    "hole_depth_m": {"unit": "m", "count": 10418, "minimum": 1983.6384, "p05": 1984.208376, "median": 1989.79536, "p95": 1996.1016720000002, "maximum": 1996.7417520000001},
+    "bit_depth_m": {"unit": "m", "count": 10418, "minimum": 1977.5850720000003, "p05": 1984.1504640000003, "median": 1989.630768, "p95": 1996.1016720000002, "maximum": 1996.7417520000001},
+    "rop_m_per_hr": {"unit": "m/h", "count": 10418, "minimum": 0.0030480000000000004, "p05": 1.1207496000000001, "median": 4.523232, "p95": 7.6509371999999995, "maximum": 9.183624},
+    "hookload_n": {"unit": "N", "count": 10418, "minimum": 472845.9577021911, "p05": 479740.7012058449, "median": 483966.51174034236, "p95": 571096.0526292573, "maximum": 893692.204721987},
+    "spp_kpa": {"unit": "kPa", "count": 10418, "minimum": 7960.066242535388, "p05": 9004.828815169134, "median": 9276.413304947024, "p95": 9391.348909024133, "maximum": 9605.500070549931},
+    "surface_rpm": {"unit": "rpm", "count": 10418, "minimum": 1.09, "p05": 35.187, "median": 40.86, "p95": 46.15, "maximum": 82.55},
+    "pump_spm": {"unit": "spm", "count": 10418, "minimum": 102.53, "p05": 103.75, "median": 105.03, "p95": 107.57, "maximum": 110.7},
+    "flow_m3_per_min": {"unit": "m3/min", "count": 10418, "minimum": 2.2704899880432, "p05": 2.29740426582744, "median": 2.3259462706788003, "p95": 2.3821974897890397, "maximum": 2.4514705254362403}
+  },
+  "derived_relationships": {
+    "flow_per_total_spm_m3_per_stroke": {"median": 0.022144640794869358, "provenance": "DERIVED from concurrent Flow In and total SPM; represents aggregate delivered flow per Pason total stroke"},
+    "lumped_pressure_resistance_kpa_per_m3_min_squared": {"median": 1709.70664207424, "provenance": "DERIVED stable-window pressure/flow diagnostic; an effective system property, not a pressure multiplier or a decomposition into individual restrictions"}
+  }
+}

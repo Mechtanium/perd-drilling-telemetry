@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install ".[test]" build
+      - name: Fast/default correctness tier
+        run: python -m pytest -q -m "not release"
+      - name: Release/reference correctness tier
+        run: python -m pytest -q -m release
+      - run: python -m compileall -q src tests
+      - run: git diff --check
+      - run: python -m build --outdir dist-ci
+      - run: python tools/validate_distribution_artifacts.py dist-ci/*.whl dist-ci/*.tar.gz
+      - name: Validate installed artifacts outside checkout
+        shell: bash
+        run: |
+          smoke_dir="$(mktemp -d)"
+          python -m venv "$smoke_dir/venv"
+          "$smoke_dir/venv/bin/python" -m pip install dist-ci/*.whl
+          cd "$smoke_dir"
+          "$smoke_dir/venv/bin/python" -c "import rig_telemetry_sim; assert len(rig_telemetry_sim.__all__) == 95"
+          "$smoke_dir/venv/bin/rig-telemetry-sim" --help
+          "$smoke_dir/venv/bin/rig-telemetry-sim" examples list
+          "$smoke_dir/venv/bin/rig-telemetry-sim" references list
+          "$smoke_dir/venv/bin/python" -c "from rig_telemetry_sim import load_scenario; from rig_telemetry_sim.reference_runner import bundled_example_names; from rig_telemetry_sim.resources import bundled_data_path; [load_scenario(bundled_data_path('examples/' + name)) for name in bundled_example_names()]"
+          "$smoke_dir/venv/bin/python" "$GITHUB_WORKSPACE/tools/smoke_installed_artifact.py" "$smoke_dir/run"
+          "$smoke_dir/venv/bin/python" -c "from importlib.metadata import files; names = {str(item) for item in files('rig-telemetry-sim')}; targets = {'forge_16a_build_hold_targets.json', 'forge_16b_directional_targets.json', 'forge_56_32_vertical_targets.json', 'forge_58_32_vertical_targets.json', 'forge_78b_32_motor_vertical_targets.json'}; assert any(name.endswith('THIRD_PARTY_DATA.md') for name in names); assert all(any(name.endswith(target) for name in names) for target in targets)"
+          "$smoke_dir/venv/bin/python" -m pip wheel --no-deps "$GITHUB_WORKSPACE"/dist-ci/*.tar.gz --wheel-dir "$smoke_dir/rebuilt"
+          python -m venv "$smoke_dir/rebuilt-venv"
+          "$smoke_dir/rebuilt-venv/bin/python" -m pip install "$smoke_dir"/rebuilt/*.whl
+          cd "$smoke_dir"
+          "$smoke_dir/rebuilt-venv/bin/rig-telemetry-sim" --help
+          "$smoke_dir/rebuilt-venv/bin/rig-telemetry-sim" examples list
+          "$smoke_dir/rebuilt-venv/bin/rig-telemetry-sim" references list
+          "$smoke_dir/rebuilt-venv/bin/python" "$GITHUB_WORKSPACE/tools/smoke_installed_artifact.py" "$smoke_dir/rebuilt-run"

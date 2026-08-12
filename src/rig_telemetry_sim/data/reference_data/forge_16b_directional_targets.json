@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "reference_id": "forge_16b_directional",
+  "name": "FORGE 16B(78)-32 high-angle active compact survey targets v2",
+  "source_attribution": "Adapted from McLennan, J. et al. (2023). Utah FORGE: Well 16B(78)-32 Drilling Data. Energy and Geoscience Institute at the University of Utah, Geothermal Data Repository, DOI 10.15121/1998591. Licensed CC BY 4.0.",
+  "source_license": "CC-BY-4.0",
+  "source_url": "https://gdr.openei.org/submissions/1516",
+  "derived_artifact_notice": "This compact target is adapted data. It is not endorsed by DOE, Utah FORGE, or the University of Utah.",
+  "source_files": [
+    {"name": "16B(78)-32 Well Survey.zip", "sha256": "38c59c9452da709fa971448699eb46fb13f452d2aa8c08fbe88fe73f08ce5302", "use": "Final Survey Report.txt, actual minimum-curvature survey target"},
+    {"name": "16B_Pason.zip", "sha256": "858a6eaf56c2cb3cbf45b59f431e59f82fc0ef2502ced244608d4d7b76ac54a2", "use": "native 10-second Pason data and daily KPI context"},
+    {"name": "End_of_Well_Report-16B78-32-May_2024.pdf", "sha256": "b35f25eda60fcec90a82a688c46ab4b4f30548876cc3cb0113a7cdb966f18f5d", "use": "published KOP/BUR/target design and BHA #19/BHA #12 bit/motor context"}
+  ],
+  "selected_interval": {"start_md_m": 2636.52, "end_md_m": 2727.96, "source_depth_ft": [8650.0, 8950.0], "selection_basis": "Thirteen final-survey stations through a high-angle directional hold. The simulator plan is separately encoded as an assumption from published design KOP/BUR/azimuth/hold values, never from these actual stations."},
+  "timing": {"timestamp_source": "10 Second Data.csv", "cadence": "10 seconds exact in inspected rows", "timestamp_status": "CONFIRMED but selected-depth alignment is not usable"},
+  "channel_inventory": {
+    "trajectory": {"source_mnemonic": "Final Survey Report.txt", "source_unit": "ft / degrees / deg per 100 ft", "status": "CONFIRMED converted to SI"},
+    "surface_telemetry": {"source_mnemonic": "10 Second Data.csv", "source_unit": "explicit Pason header units", "status": "AVAILABLE_IN_SOURCE_BUT_WITHHELD_FROM_SELECTED_TARGET: May 24 Hole Depth stays at 8585.02 ft while daily KPI reports drilling progress, so a depth-aligned high-angle telemetry summary would be falsely precise"}
+  },
+  "data_quality": ["-999.25 is a documented unavailable sentinel and was not accepted as a value.", "The selected actual survey is used only as a post-run comparison target.", "The raw Pason source is retained outside Git; no telemetry trace is embedded here."],
+  "survey_columns": ["md_m", "inclination_rad", "azimuth_rad", "tvd_m", "northing_m", "easting_m", "dogleg_severity_rad_per_m", "md_support_m"],
+  "survey_stations": [
+    [2636.52, 1.088561854469, 1.821076541531, 2254.02648, -206.690976, 666.881064, 0.001528880939, 3.81],
+    [2644.14, 1.097288500729, 1.816189619625, 2257.528632, -208.352136, 673.44036, 0.001276930522, 7.62],
+    [2651.76, 1.109331272568, 1.813746158673, 2260.963728, -209.995008, 680.03928, 0.001603320835, 7.62],
+    [2659.38, 1.12451563706, 1.809208302617, 2264.304336, -211.628736, 686.693064, 0.002061412502, 7.62],
+    [2667.0, 1.127308163863, 1.803623249011, 2267.583984, -213.235032, 693.380376, 0.000755851251, 7.62],
+    [2674.62, 1.102175422634, 1.801354320983, 2270.939832, -214.804752, 700.037208, 0.003309712295, 7.62],
+    [2682.24, 1.111251134745, 1.797165530779, 2274.350544, -216.350088, 706.675752, 0.001288382814, 7.62],
+    [2689.86, 1.110727535969, 1.794547536901, 2277.730776, -217.87104, 713.332584, 0.000314938021, 7.62],
+    [2697.48, 1.10741141039, 1.790707812546, 2281.126248, -219.373704, 719.986368, 0.000624149897, 7.62],
+    [2705.1, 1.107236877465, 1.789660614995, 2284.533912, -220.85808, 726.640152, 0.000125975208, 7.62],
+    [2712.72, 1.092750644674, 1.790009680845, 2287.990344, -222.333312, 733.266504, 0.001901080419, 7.62],
+    [2720.34, 1.087514656918, 1.791929543023, 2291.513832, -223.808544, 739.862376, 0.000721494376, 7.62],
+    [2727.96, 1.080009741134, 1.792976740574, 2295.079992, -225.289872, 746.430816, 0.00099062323, 3.81]
+  ]
+}

@@ -1,0 +1,38 @@
+# Deny-by-default public source-distribution additions. Setuptools includes the
+# runtime package, README, license files, and pyproject metadata separately.
+include ARCHITECTURE.md
+include CHANGELOG.md
+include CONTRIBUTING.md
+include DIRECTIONAL_MWD_MODELS.md
+include REFERENCES.md
+include RIG_PROCEDURE_MODELS.md
+include SCENARIO_FORMAT.md
+include THIRD_PARTY_DATA.md
+include LICENSE
+
+recursive-include src/rig_telemetry_sim/data/calibration *.json
+recursive-include src/rig_telemetry_sim/data/examples *.json
+include src/rig_telemetry_sim/data/reference_data/reference_manifest.json
+include src/rig_telemetry_sim/data/reference_data/forge_16a_build_hold_targets.json
+include src/rig_telemetry_sim/data/reference_data/forge_16b_directional_targets.json
+include src/rig_telemetry_sim/data/reference_data/forge_56_32_vertical_targets.json
+include src/rig_telemetry_sim/data/reference_data/forge_58_32_vertical_targets.json
+include src/rig_telemetry_sim/data/reference_data/forge_78b_32_motor_vertical_targets.json
+
+recursive-include tests test_*.py
+include benchmarks/README.md
+include benchmarks/benchmark_directional_mwd.py
+include benchmarks/benchmark_physics.py
+include tools/benchmark_field_references.py
+include tools/build_forge_reference_targets.py
+include tools/calibrate_from_strip_example.py
+include tools/forge_16a_reference_report.py
+include tools/validate_field_references.py
+include tools/validate_distribution_artifacts.py
+include tools/smoke_installed_artifact.py
+
+prune references
+prune human_review
+prune human_inspection
+global-exclude *.py[cod]
+global-exclude __pycache__

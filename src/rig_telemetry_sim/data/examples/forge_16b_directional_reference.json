@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "name": "forge-16b-focused-prepositioned-directional-fixture-v2",
+  "seed": 161,
+  "trajectory_record_interval_m": 7.62,
+  "simulation": {"physics_dt_ms": 1000, "telemetry_dt_ms": 10000, "max_physics_steps": 200000, "model_version": "forge-multiwell-active-v2"},
+  "well_plan": {"source": "imported", "angle_unit": "deg", "name": "forge-16b-published-design-kop-bur-hold-v2", "stations": [
+    {"md_m": 0.0, "inclination": 0.0, "azimuth": 105.0},
+    {"md_m": 1706.88, "inclination": 0.0, "azimuth": 105.0},
+    {"md_m": 2067.338181818182, "inclination": 65.0, "azimuth": 105.0},
+    {"md_m": 3261.675656, "inclination": 65.0, "azimuth": 105.0}
+  ]},
+  "run": {"well_id": "FORGE-16B78-32", "run_id": "FORGE-16B-DIRECTIONAL-ACTIVE-V2", "job_number": "FORGE-REFERENCE", "section": "lateral", "start_time": "2023-05-24T00:00:00", "start_md_m": 2636.52, "end_md_m": 2727.96, "rop_m_hr": 60.0, "pipe_length_m": 9.14},
+  "rig": {"profile": "forge_16b_synthetic_conditioned_rig_v1", "procedure": "forge_16b_synthetic_conditioned_procedure_v1", "initialization": {"mode": "prepositioned_interval", "prehistory_omitted": true, "initial_bit_depth_m": 2635.52, "initial_connected_length_m": 2653.18, "initial_deployed_length_m": 2635.52, "initial_support_mode": "hook", "initial_top_drive_connected": true, "initial_block_position_m": 14.0}},
+  "schedule": {"pickup_bha_duration_s": 0, "laydown_bha_duration_s": 0, "settle_duration_s": 30, "tool_window_duration_s": 60, "default_survey_procedure_duration_s": 120, "survey_off_bottom_m": 1.0, "pump_speed_command_spm": 120.0, "rotary_speed_command_rpm": 60.0, "drilling_set_down_distance_command_m": 0.75, "drilling_mode": "ROTARY", "movement_timeout_s": 20000, "drilling_timeout_s": 20000},
+  "hydraulics": {"pump_displacement_m3_per_stroke": 0.012, "volumetric_efficiency": 0.95, "max_pump_spm": 180.0, "lumped_resistance_kpa_per_m3_min_squared": 5000.0, "annulus_hole_diameter_m": 0.2413},
+  "fluid": {"density_kg_per_m3": 1200.0},
+  "axial": {"max_surface_string_position_m": 5000.0},
+  "torque_drag": {"axial_friction_factor": 0.25, "rotational_friction_factor": 0.25, "maximum_segment_length_m": 30.0},
+  "bit": {"name": "forge-16b-bha19-baker-d406v-source-geometry-v2", "bit_type": "Baker Hughes D406V PDC", "diameter_m": 0.2413, "minimum_calibrated_wob_n": 15000.0, "maximum_calibrated_wob_n": 500000.0, "minimum_calibrated_bit_rpm": 30.0, "maximum_calibrated_bit_rpm": 250.0, "minimum_modeled_hydraulic_flow_m3_per_min": 0.5, "reference_hydraulic_flow_m3_per_min": 1.0, "minimum_valid_formation_ucs_pa": 1000000.0, "cutting_efficiency": 0.85, "torque_wob_radius_factor": 0.3},
+  "formation": {"name": "forge-16b-source-context-hard-rock-v1", "intervals": [{"name": "hard-rock-source-context", "top_md_m": 2636.52, "bottom_md_m": 2727.96, "ucs_pa": 100000000.0, "specific_energy_multiplier": 1.0, "torque_multiplier": 1.0, "source_id": "ASSUMED-FORGE-16B-ACTIVE-REFERENCE-NOT-YET-FIT"}]},
+  "directional": {"enabled": true, "drive": "surface_rotary", "assume_existing_hole_follows_plan": true},
+  "telemetry": {"method": "none"}
+}
