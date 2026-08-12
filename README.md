@@ -7,9 +7,7 @@ work-pipe and surveys, then trip-out, BHA laydown, and a validated terminal
 surface state. The design rule is simple: **simulate the rig first; derive
 telemetry from physical state**.
 
-The repository is intended to be named `drilling-telemetry-simulator`. The
-Python distribution and command remain `rig-telemetry-sim`, and the import
-package remains `rig_telemetry_sim`.
+> **Engineering case study:** [Building a Physics-Based Synthetic Drilling Telemetry Simulator](https://vyreonlabs.net/research/drilling-telemetry-simulator/)
 
 ## Capabilities
 
