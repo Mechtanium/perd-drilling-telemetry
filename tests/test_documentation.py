@@ -24,8 +24,13 @@ from rig_telemetry_sim.resources import bundled_data_path  # noqa: E402
 from rig_telemetry_sim.scenario import load_scenario  # noqa: E402
 
 
+# The PERD rework moved the README and the changelog of the original to docs/
+# and put the README and the changelog of the workflow at the root.
+UPSTREAM_README = "docs/UPSTREAM_README.md"
 PUBLIC_DOCUMENTS = (
     "README.md",
+    UPSTREAM_README,
+    "docs/UPSTREAM_CHANGELOG.md",
     "ARCHITECTURE.md",
     "SCENARIO_FORMAT.md",
     "DIRECTIONAL_MWD_MODELS.md",
@@ -103,7 +108,7 @@ class PublicDocumentationTests(unittest.TestCase):
 
     def test_documented_schema_and_output_versions_match_code(self) -> None:
         scenario_doc = (ROOT / "SCENARIO_FORMAT.md").read_text(encoding="utf-8")
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / UPSTREAM_README).read_text(encoding="utf-8")
         self.assertEqual(SCENARIO_SCHEMA_VERSION, 2)
         self.assertEqual(OUTPUT_SCHEMA_VERSION, 5)
         self.assertIn('schema version 2', scenario_doc)
@@ -127,7 +132,7 @@ class PublicDocumentationTests(unittest.TestCase):
                 self.assertTrue(result.rig_state.terminal)
 
     def test_readme_quick_start_names_a_bundled_normal_example(self) -> None:
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / UPSTREAM_README).read_text(encoding="utf-8")
         name = "precision_st1200_rig_first_example.json"
         self.assertIn(name, bundled_example_names())
         self.assertIn(f"examples run {name}", readme)
@@ -143,7 +148,7 @@ class PublicDocumentationTests(unittest.TestCase):
         self.assertEqual(scenario.directional_drive, "pdm")
         self.assertTrue(scenario.pdm_enabled)
         for relative in (
-            "README.md",
+            UPSTREAM_README,
             "SCENARIO_FORMAT.md",
             "DIRECTIONAL_MWD_MODELS.md",
             "RIG_PROCEDURE_MODELS.md",
@@ -153,7 +158,7 @@ class PublicDocumentationTests(unittest.TestCase):
 
     def test_documented_survey_schema_tracks_the_exporter(self) -> None:
         scenario_doc = (ROOT / "SCENARIO_FORMAT.md").read_text(encoding="utf-8")
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (ROOT / UPSTREAM_README).read_text(encoding="utf-8")
         for column in _FIELD_SURVEY_COLUMNS:
             with self.subTest(column=column):
                 self.assertIn(column, scenario_doc)

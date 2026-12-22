@@ -41,6 +41,8 @@ rig_telemetry_sim = [
 ]
 
 [tool.pytest.ini_options]
+# The PERD rework runs the tests from a checkout without an install.
+pythonpath = ["src", "."]
 markers = [
   "integration: substantial end-to-end lifecycle and package integration",
   "release: slow field-reference and clean-artifact release gates",

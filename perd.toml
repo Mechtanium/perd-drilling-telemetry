@@ -1,0 +1,17 @@
+# PERD's build and Store settings for this workflow.
+# Guide: https://perd.app/docs/workflows/publishing/#compute-class-perdtoml
+
+[compute]
+# small is 2 vCPU and 8 GiB. The simulator is pure Python with NumPy and runs
+# on one core. Measured on one core, the main operation (simulate) takes 2 s on
+# the default vertical example and 18 s on the build and hold example. The
+# longest reference check (FORGE 56-32, 82,672 physics steps) takes 60 s. The
+# Python process peaks near 70 MB.
+class = "small"
+
+[workflow]
+summary = "Synthetic surface-to-surface drilling telemetry from a deterministic physics-based rig simulator, a test bed for drilling automation, with in-sample checks against Utah FORGE field targets."
+tags = ["drilling", "telemetry", "simulator", "synthetic-data", "automation", "edr", "witsml", "utah-forge"]
+category = "Drilling"
+license = "Apache-2.0"
+homepage = "https://github.com/Mechtanium/perd-drilling-telemetry"
