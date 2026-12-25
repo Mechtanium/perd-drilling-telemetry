@@ -64,9 +64,13 @@ def run_line(run: pl.Run, idle: str) -> None:
         pl.caption(idle)
 
 
-def read_rows(upload) -> list[list[float]]:
-    """Rows of hole depth, ROP, WOB, hookload, surface RPM and flow from a CSV file with a header line."""
-    text = upload.read().decode("utf-8") if upload is not None else EXAMPLE_ROWS.read_text(encoding="utf-8")
+#: The fields of a telemetry record, in the order of the operation's rows.
+TELEMETRY = ["hole_depth_m", "rop_m_per_hr", "wob_n", "hookload_n", "surface_rpm", "flow_m3_per_min"]
+
+
+def example_rows() -> list[list[float]]:
+    """The bundled rows of hole depth, ROP, WOB, hookload, surface RPM and flow."""
+    text = EXAMPLE_ROWS.read_text(encoding="utf-8")
     reader = csv.reader(io.StringIO(text))
     next(reader, None)
     rows = []
@@ -182,14 +186,25 @@ with ref_tab:
 
 with compare_tab:
     pl.markdown(
-        "Upload a CSV file with a header line and six columns in this order, hole depth (m), ROP (m/h), WOB (N), hookload (N), surface RPM and flow (m3/min). "
+        "Choose a list of records with the fields hole_depth_m (m), rop_m_per_hr (m/h), wob_n (N), hookload_n (N), surface_rpm and flow_m3_per_min (m3/min). "
         "Rows inside the selected depth interval of the chosen FORGE target, with positive ROP and WOB, are compared with the field distribution. "
-        "Without an upload, the page sends a bundled sample of simulated 78B-32 rows."
+        "Without a file, the page sends a bundled sample of simulated 78B-32 rows."
     )
-    upload = pl.file_uploader("Telemetry CSV", type=["csv"], key="upload")
-    rows = read_rows(upload)
-    pl.caption(f"{len(rows)} rows are ready to send.")
-    compared = pl.button("Compare with the FORGE target", callable=compare_telemetry, args=[rows], kwargs={"reference": reference}, key="compare")
+    telemetry = pl.get_data("Telemetry", type="json", fields=TELEMETRY, key="telemetry", help="Tools/to_json.py in the workflow's repository makes one from a CSV file.")
+    problem = None
+    if telemetry is None:
+        rows = example_rows()
+        pl.caption(f"{len(rows)} bundled rows are ready to send.")
+    else:
+        # The operation reads the records itself, as the items of its input stream.
+        rows = telemetry
+        missing = [name for name in TELEMETRY if name not in telemetry.columns]
+        if missing:
+            problem = f"{telemetry.name} has no field {', '.join(missing)}."
+            pl.markdown(f"**The file cannot be used.** {problem}")
+        else:
+            pl.caption(f"{len(telemetry):,} records of {telemetry.name} are ready to send.")
+    compared = pl.button("Compare with the FORGE target", callable=compare_telemetry, args=[rows], kwargs={"reference": reference}, key="compare", disabled=problem is not None)
     run_line(compared, "The comparison takes under a second.")
     pl.feed(compared, fields=[0], labels=["Comparison (JSON)"], height=320, key="compare_out", empty="The comparison appears after the run.")
 

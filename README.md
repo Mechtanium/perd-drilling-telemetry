@@ -17,9 +17,13 @@ The workflow is a **test bed** for drilling automation. It generates labelled sy
 | `compare_telemetry` | input stream | Compares rows of telemetry from any source with the field target of a FORGE reference |
 | `step_rig` | bidirectional | Advances one operation by the requested seconds per input item and answers with the latest sample, for algorithms that read telemetry in lock step |
 
-A first run needs no upload. The default operation is a 60 m vertical rotary interval that runs surface to surface in about 2 s. A scenario of one's own is JSON text in the format of [SCENARIO_FORMAT.md](SCENARIO_FORMAT.md). A positive seed replaces the seed of a scenario and changes the sampled pipe tally and the machinery noise.
+A first run needs no file. The default operation is a 60 m vertical rotary interval that runs surface to surface in about 2 s. A scenario of one's own is JSON text in the format of [SCENARIO_FORMAT.md](SCENARIO_FORMAT.md). A positive seed replaces the seed of a scenario and changes the sampled pipe tally and the machinery noise.
 
 The method lives in `drilling_testbed.py`, which imports without PERD and puts the unchanged simulator package of `src/rig_telemetry_sim` on the import path.
+
+## A file of your own
+
+`compare_telemetry` compares telemetry of your own with a FORGE target. On its tab, press **Telemetry**. The button offers the JSON files of PERD's file manager, and the operation reads the chosen one as its input stream. A file is a list of records with the fields `hole_depth_m`, `rop_m_per_hr`, `wob_n`, `hookload_n`, `surface_rpm` and `flow_m3_per_min`. `python tools/to_json.py telemetry.csv` turns a CSV file into one.
 
 ## Evidence
 
